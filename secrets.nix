@@ -4,7 +4,7 @@ let
     "user-password"
     "matman-password"
     "guest-password"
-    "user-git-credentials"
+    "serverdotfiles-github-credentials"
     "musicbot"
     "matrix-livekit-key"
     "matrix-registration-shared-secret"

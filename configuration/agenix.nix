@@ -1,8 +1,8 @@
 {
   age = {
     secrets = {
-      user-git-credentials = {
-        file = ./../secrets/user-git-credentials.age;
+      serverdotfiles-github-credentials = {
+        file = ./../secrets/serverdotfiles-github-credentials.age;
         mode = "0440";
         group = "users";
       };
