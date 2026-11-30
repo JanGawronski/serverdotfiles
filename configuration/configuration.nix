@@ -22,6 +22,7 @@
     ./nextcloud.nix
     ./ollama.nix
     ./filegator.nix
+    ./home-assistant.nix
     ./immich.nix
     ./pamsshd.nix
     ./root.nix

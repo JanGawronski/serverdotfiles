@@ -1,0 +1,51 @@
+{ pkgs, ... }:
+{
+  services.home-assistant = {
+    enable = true;
+    configWritable = true;
+
+    extraComponents = [
+      "default_config"
+      "tuya"
+      "ffmpeg"
+      "stream"
+      "camera"
+      "media_source"
+      "met"
+      "radio_browser"
+      "mobile_app"
+      "dhcp"
+      "ssdp"
+      "zeroconf"
+    ];
+
+    customComponents = with pkgs.home-assistant-custom-components; [
+      localtuya
+      tuya_local
+    ];
+
+    config = {
+      default_config = { };
+      http = {
+        server_host = "0.0.0.0";
+        server_port = 8123;
+      };
+      homeassistant = {
+        media_dirs = {
+          local = "/srv/data/private/home-assistant/media";
+        };
+      };
+    };
+  };
+
+  # Ensure ffmpeg is available for Home Assistant and tuya-recordings
+  systemd.services.home-assistant.path = [ pkgs.ffmpeg ];
+
+  # Store camera media/cached clips on the 9.1 TB HDD (/srv/data)
+  systemd.tmpfiles.rules = [
+    "d /srv/data/private 0751 root root -"
+    "d /srv/data/private/home-assistant 0750 hass hass -"
+    "d /srv/data/private/home-assistant/media 0750 hass hass -"
+    "L+ /var/lib/hass/media - - - - /srv/data/private/home-assistant/media"
+  ];
+}
