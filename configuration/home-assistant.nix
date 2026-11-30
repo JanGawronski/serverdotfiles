@@ -24,6 +24,12 @@
       tuya_local
     ];
 
+    extraPackages = python3Packages: with python3Packages; [
+      aiomqtt
+      av
+      tinytuya
+    ];
+
     config = {
       default_config = { };
       http = {
