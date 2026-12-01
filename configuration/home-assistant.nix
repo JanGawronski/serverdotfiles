@@ -35,6 +35,11 @@
       http = {
         server_host = "0.0.0.0";
         server_port = 8123;
+        use_x_forwarded_for = true;
+        trusted_proxies = [
+          "127.0.0.1"
+          "::1"
+        ];
       };
       homeassistant = {
         media_dirs = {
@@ -54,4 +59,14 @@
     "d /srv/data/private/home-assistant/media 0750 hass hass -"
     "L+ /var/lib/hass/media - - - - /srv/data/private/home-assistant/media"
   ];
+
+  services.nginx.virtualHosts."home.jarzab.net.pl" = {
+    enableACME = true;
+    forceSSL = true;
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:8123";
+      proxyWebsockets = true;
+      recommendedProxySettings = true;
+    };
+  };
 }
