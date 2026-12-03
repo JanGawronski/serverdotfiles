@@ -24,6 +24,7 @@
     ./filegator.nix
     ./home-assistant.nix
     ./immich.nix
+    ./family-tree-website.nix
     ./pamsshd.nix
     ./root.nix
     ./rtkit.nix

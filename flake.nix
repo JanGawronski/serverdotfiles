@@ -12,12 +12,17 @@
     musicbot = {
       url = "github:JanGawronski/musicbot";
       inputs.nixpkgs.follows = "nixpkgs";
-    }; 
+    };
+
+    drzewo-rodziny = {
+      url = "git+file:///home/matman/drzewo-rodziny";
+      flake = false;
+    };
   };
   
-  outputs = { nixpkgs, home-manager, agenix, musicbot, ... }: {
+  outputs = { nixpkgs, home-manager, agenix, musicbot, drzewo-rodziny, ... }: {
     nixosConfigurations.server = nixpkgs.lib.nixosSystem {
-      specialArgs = { hostname = "server"; };
+      specialArgs = { hostname = "server"; inherit drzewo-rodziny; };
       modules = [
         ./configuration/configuration.nix
         agenix.nixosModules.default

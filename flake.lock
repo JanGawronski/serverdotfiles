@@ -18,6 +18,22 @@
         "type": "github"
       }
     },
+    "drzewo-rodziny": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796077801,
+        "narHash": "sha256-Y4eBRJZUCJ1vUXIlghGgZPBRI4g654XzFAnvgmSY9AE=",
+        "ref": "refs/heads/jarzab-custom",
+        "rev": "b918d9a47efc5b259a5e1afd9487ec8e6c1c9323",
+        "revCount": 3078,
+        "type": "git",
+        "url": "file:///home/matman/drzewo-rodziny"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/matman/drzewo-rodziny"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -92,6 +108,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "drzewo-rodziny": "drzewo-rodziny",
         "home-manager": "home-manager",
         "musicbot": "musicbot",
         "nixpkgs": "nixpkgs_2"
