@@ -6,6 +6,7 @@
     host = "0.0.0.0";
   };
 
+  systemd.services.ollama.environment.OLLAMA_CONTEXT_LENGTH = "16384";
   systemd.services.ollama.environment.OLLAMA_IGPU_ENABLE = "1";
   systemd.services.ollama.serviceConfig.SupplementaryGroups = [ "video" "render" ];
 }
