@@ -36,6 +36,7 @@
     ./unfree.nix
     ./user.nix
     ./vim.nix
+    ./enshroudedserver.nix
     ./zoxide.nix
   ];
 
