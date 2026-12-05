@@ -21,17 +21,17 @@
     "drzewo-rodziny": {
       "flake": false,
       "locked": {
-        "lastModified": 1796077801,
-        "narHash": "sha256-Y4eBRJZUCJ1vUXIlghGgZPBRI4g654XzFAnvgmSY9AE=",
-        "ref": "refs/heads/jarzab-custom",
-        "rev": "b918d9a47efc5b259a5e1afd9487ec8e6c1c9323",
-        "revCount": 3078,
-        "type": "git",
-        "url": "file:///home/matman/drzewo-rodziny"
+        "lastModified": 1796467775,
+        "narHash": "sha256-gDvpPAxT32SqnG4f3VUhzF/6Xpn14eDwAUnj7JnakEo=",
+        "owner": "MATMANOFFICIAL",
+        "repo": "Drzewo-Rodziny",
+        "rev": "a16e2c163d48539ad214c788ee6d35f62cb61242",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/matman/drzewo-rodziny"
+        "owner": "MATMANOFFICIAL",
+        "repo": "Drzewo-Rodziny",
+        "type": "github"
       }
     },
     "home-manager": {

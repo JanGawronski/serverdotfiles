@@ -15,7 +15,7 @@
     };
 
     drzewo-rodziny = {
-      url = "git+file:///home/matman/drzewo-rodziny";
+      url = "github:MATMANOFFICIAL/Drzewo-Rodziny";
       flake = false;
     };
   };
