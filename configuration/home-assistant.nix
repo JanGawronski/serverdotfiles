@@ -27,6 +27,7 @@
     extraPackages = python3Packages: with python3Packages; [
       aiomqtt
       av
+      pycryptodome
       tinytuya
     ];
 
