@@ -5,6 +5,6 @@
     dataDir = "/srv/data/private/familytree";
     domain = "rodzina.jarzab.net.pl";
     port = 5050;
-    envFile = config.age.secrets.familytree-env.path;
+    secretKeyFile = config.age.secrets.familytree-jwt.path;
   };
 }

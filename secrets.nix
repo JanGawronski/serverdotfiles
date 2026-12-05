@@ -10,7 +10,7 @@ let
     "matrix-registration-shared-secret"
     "onlyoffice-nonce"
     "onlyoffice-jwt"
-    "familytree-env"
+    "familytree-jwt"
   ];
 
   hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJ9vjbpG3/h/EES9UiuZxgpuySqtlw834/RhFwt4qGj";

@@ -18,16 +18,16 @@
         "type": "github"
       }
     },
-    "drzewo-rodziny": {
+    "family-tree": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796494761,
-        "narHash": "sha256-KYVcY3+3N9EKFC7kn8eLe1gLZNTKh5ol2K7MTbKis2o=",
+        "lastModified": 1796500958,
+        "narHash": "sha256-pMiIxPL/UY7nx7Yrn6E+wD+zxAdylJYxd3udTOG08T8=",
         "owner": "MATMANOFFICIAL",
         "repo": "Drzewo-Rodziny",
-        "rev": "dc1be986a410850f1fa43b84b5aaf3886a084a67",
+        "rev": "e18c4f43d967b2152223708a0fbe22f5a341217b",
         "type": "github"
       },
       "original": {
@@ -126,7 +126,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "drzewo-rodziny": "drzewo-rodziny",
+        "family-tree": "family-tree",
         "home-manager": "home-manager",
         "musicbot": "musicbot",
         "nixpkgs": "nixpkgs_3"

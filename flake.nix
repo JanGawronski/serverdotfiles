@@ -14,19 +14,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    drzewo-rodziny = {
-      url = "github:MATMANOFFICIAL/Drzewo-Rodziny";
-    };
+    family-tree.url = "github:MATMANOFFICIAL/Drzewo-Rodziny";
   };
   
-  outputs = { nixpkgs, home-manager, agenix, musicbot, drzewo-rodziny, ... }: {
+  outputs = { nixpkgs, home-manager, agenix, musicbot, family-tree, ... }: {
     nixosConfigurations.server = nixpkgs.lib.nixosSystem {
       specialArgs = { hostname = "server"; };
       modules = [
         ./configuration/configuration.nix
         agenix.nixosModules.default
         musicbot.nixosModule
-        drzewo-rodziny.nixosModules.default
+        family-tree.nixosModules.default
         {
           environment.systemPackages = [
             agenix.packages.x86_64-linux.default
