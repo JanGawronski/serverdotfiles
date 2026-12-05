@@ -57,7 +57,7 @@
     man-pages-posix
     wakeonlan
     ollama-vulkan
-    nvtopPackages.amd
+    nvtop
     immich-cli
     aria2
   ];
