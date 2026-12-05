@@ -4,7 +4,7 @@
 		settings = {
 			user = {
 				name = "Mateusz Jarząb";
-				email = "coolmatteen@gmail.com";
+				email = "matmanalt@gmail.com";
 			};
 			init.defaultBranch = "master";
       credential = {
