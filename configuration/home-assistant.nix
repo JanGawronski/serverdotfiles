@@ -47,6 +47,32 @@
           local = "/srv/data/private/home-assistant/media";
         };
       };
+      script = {
+        kamera_ptz_ruch = {
+          alias = "Kamera PTZ Ruch";
+          mode = "restart";
+          fields = {
+            kierunek = {
+              name = "Kierunek";
+              required = true;
+            };
+          };
+          sequence = [
+            {
+              action = "select.select_option";
+              target.entity_id = "select.kamera_ptz_kierunek";
+              data.option = "{{ kierunek }}";
+            }
+            {
+              delay.milliseconds = 500;
+            }
+            {
+              action = "button.press";
+              target.entity_id = "button.kamera_ptz_stop";
+            }
+          ];
+        };
+      };
     };
   };
 
