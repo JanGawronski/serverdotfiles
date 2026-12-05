@@ -36,6 +36,12 @@
         mode = "0440";
         group = "onlyoffice";
       };
+      familytree-env = {
+        file = ./../secrets/familytree-env.age;
+        mode = "0400";
+        owner = "familytree";
+        group = "familytree";
+      };
     };
   };
 }
