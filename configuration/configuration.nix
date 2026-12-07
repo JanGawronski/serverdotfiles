@@ -37,6 +37,7 @@
     ./user.nix
     ./vim.nix
     ./enshroudedserver.nix
+    ./youtube-fetch.nix
     ./zoxide.nix
   ];
 
