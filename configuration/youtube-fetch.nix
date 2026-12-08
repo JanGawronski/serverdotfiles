@@ -15,8 +15,7 @@ in
       WorkingDirectory = "/srv/data/private/user/youtube";
       Environment = "HOME=/home/user";
       ExecStart = "${python}/bin/python /srv/data/private/user/youtube/fetch-new.py --no-cookies";
-      Nice = 19;
-      CPUQuota = "100%";
+      CPUQuota = "800%";
     };
   };
 
