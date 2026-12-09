@@ -3,6 +3,7 @@
   imports = [
     ./agenix.nix
     ./bootloader.nix
+    ./btrbk.nix
     ./dconf.nix
     ./dynamiclinking.nix
     ./experimental.nix
