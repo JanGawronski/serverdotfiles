@@ -23,11 +23,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796500958,
-        "narHash": "sha256-pMiIxPL/UY7nx7Yrn6E+wD+zxAdylJYxd3udTOG08T8=",
+        "lastModified": 1796818429,
+        "narHash": "sha256-wRAXxDyVZ3U2GGboIn321kgjAVUy7LWsb7hkTk2B29s=",
         "owner": "MATMANOFFICIAL",
         "repo": "Drzewo-Rodziny",
-        "rev": "e18c4f43d967b2152223708a0fbe22f5a341217b",
+        "rev": "aee7e2a3f6d88f76ec21247d27f23acf8313e1f8",
         "type": "github"
       },
       "original": {
