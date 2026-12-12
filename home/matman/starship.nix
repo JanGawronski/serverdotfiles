@@ -19,7 +19,7 @@
           "~/Documents/programming/haskell" = " ";
           "~/Downloads" = "󰇚 ";
           "~/Documents/programming" = " ";
-        }; 
+        };
       };
       git_branch = {
         symbol = " ";
@@ -38,5 +38,5 @@
         disabled = false;
       };
     };
-   };
+  };
 }

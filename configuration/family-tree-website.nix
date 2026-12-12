@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{ config, ... }: {
   services.familytree = {
     enable = true;
     dataDir = "/srv/data/private/familytree";

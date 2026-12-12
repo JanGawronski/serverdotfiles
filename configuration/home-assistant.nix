@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   services.home-assistant = {
     enable = true;
     configWritable = true;
@@ -24,12 +23,13 @@
       tuya_local
     ];
 
-    extraPackages = python3Packages: with python3Packages; [
-      aiomqtt
-      av
-      pycryptodome
-      tinytuya
-    ];
+    extraPackages =
+      python3Packages: with python3Packages; [
+        aiomqtt
+        av
+        pycryptodome
+        tinytuya
+      ];
 
     config = {
       default_config = { };
@@ -63,9 +63,7 @@
               target.entity_id = "select.kamera_ptz_kierunek";
               data.option = "{{ kierunek }}";
             }
-            {
-              delay.milliseconds = 500;
-            }
+            { delay.milliseconds = 500; }
             {
               action = "button.press";
               target.entity_id = "button.kamera_ptz_stop";
@@ -76,10 +74,8 @@
     };
   };
 
-  # Ensure ffmpeg is available for Home Assistant and tuya-recordings
   systemd.services.home-assistant.path = [ pkgs.ffmpeg ];
 
-  # Store camera media/cached clips on the 9.1 TB HDD (/srv/data)
   systemd.tmpfiles.rules = [
     "d /srv/data/private 0751 root root -"
     "d /srv/data/private/home-assistant 0750 hass hass -"

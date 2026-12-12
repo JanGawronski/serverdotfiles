@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   onlyoffice-plugins-src = pkgs.fetchFromGitHub {
     owner = "ONLYOFFICE";
@@ -40,9 +45,7 @@ let
           cp -ar ${onlyoffice-documentserver-with-plugins}/var/www/* $out/var/www/
         '';
 
-        extraBwrapArgs = [
-          "--bind var/lib/onlyoffice/ var/lib/onlyoffice/"
-        ];
+        extraBwrapArgs = [ "--bind var/lib/onlyoffice/ var/lib/onlyoffice/" ];
       };
     };
   });
@@ -124,9 +127,7 @@ in
       Type = "oneshot";
       User = "nextcloud";
       Group = "nextcloud";
-      LoadCredential = [
-        "onlyoffice_jwt:${config.age.secrets.onlyoffice-jwt.path}"
-      ];
+      LoadCredential = [ "onlyoffice_jwt:${config.age.secrets.onlyoffice-jwt.path}" ];
       RemainAfterExit = false;
     };
     script = ''

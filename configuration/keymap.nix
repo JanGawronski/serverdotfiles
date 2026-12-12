@@ -1,3 +1,1 @@
-{
-  console.keyMap = "pl";  
-}
+{ console.keyMap = "pl"; }

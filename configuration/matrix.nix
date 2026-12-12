@@ -14,8 +14,7 @@ in
     settings = {
       database.name = "sqlite3";
       max_upload_size = "100G";
-      registration_shared_secret_path =
-        config.age.secrets.matrix-registration-shared-secret.path;
+      registration_shared_secret_path = config.age.secrets.matrix-registration-shared-secret.path;
       server_name = homeserver;
       public_baseurl = "https://${homeserver}/";
       enable_registration = true;
@@ -30,7 +29,10 @@ in
           x_forwarded = true;
           resources = [
             {
-              names = [ "client" "federation" ];
+              names = [
+                "client"
+                "federation"
+              ];
               compress = true;
             }
           ];

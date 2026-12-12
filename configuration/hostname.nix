@@ -1,4 +1,1 @@
-{hostname, ...}:
-{
-  networking.hostName = hostname;
-}
+{ hostname, ... }: { networking.hostName = hostname; }

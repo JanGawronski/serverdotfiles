@@ -2,9 +2,7 @@
 let
   idleTimeoutSeconds = 3600; # 1 hour
 
-  enshroudedWake = pkgs.writers.writePython3 "enshrouded-wake" {
-    flakeIgnore = [ "E501" ];
-  } ''
+  enshroudedWake = pkgs.writers.writePython3 "enshrouded-wake" { flakeIgnore = [ "E501" ]; } ''
     import select
     import socket
     import subprocess
@@ -61,9 +59,7 @@ let
         sys.exit(main())
   '';
 
-  enshroudedIdle = pkgs.writers.writePython3 "enshrouded-idle" {
-    flakeIgnore = [ "E501" ];
-  } ''
+  enshroudedIdle = pkgs.writers.writePython3 "enshrouded-idle" { flakeIgnore = [ "E501" ]; } ''
     import re
     import selectors
     import signal
@@ -222,7 +218,10 @@ in
 
   systemd.services.enshroudedserver = {
     description = "Enshrouded Dedicated Server";
-    after = [ "network.target" "enshrouded-wake.service" ];
+    after = [
+      "network.target"
+      "enshrouded-wake.service"
+    ];
     wants = [ "enshrouded-idle.service" ];
     environment = {
       HOME = "/var/lib/enshrouded";
@@ -240,7 +239,6 @@ in
       Restart = "on-failure";
       RestartSec = "10s";
 
-      # Opsec / hardening
       NoNewPrivileges = true;
       PrivateTmp = true;
       ProtectHome = true;

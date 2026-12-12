@@ -1,6 +1,6 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   basePackages = with pkgs; [
-    wget  
+    wget
     p7zip
     unrar
     unar

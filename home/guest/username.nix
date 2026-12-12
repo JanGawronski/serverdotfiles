@@ -1,3 +1,1 @@
-{
-	home.username = "guest";
-}
+{ home.username = "guest"; }

@@ -1,3 +1,1 @@
-{
-  time.timeZone = "Europe/Warsaw";
-}
+{ time.timeZone = "Europe/Warsaw"; }

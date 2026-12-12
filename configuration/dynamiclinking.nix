@@ -1,8 +1,5 @@
-{pkgs, ...}:  
-{
+{ pkgs, ... }: {
   programs.nix-ld.enable = true;
-  
-  programs.nix-ld.libraries = with pkgs; [
-    alsa-lib 
-  ];
+
+  programs.nix-ld.libraries = with pkgs; [ alsa-lib ];
 }

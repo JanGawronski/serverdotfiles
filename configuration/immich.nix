@@ -1,5 +1,4 @@
-{ ... }:
-{
+{ ... }: {
   services.immich = {
     enable = true;
     mediaLocation = "/srv/data/private/immich";

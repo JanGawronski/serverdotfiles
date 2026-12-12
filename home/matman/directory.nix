@@ -1,3 +1,1 @@
-{
-	home.homeDirectory = "/home/matman";
-}
+{ home.homeDirectory = "/home/matman"; }

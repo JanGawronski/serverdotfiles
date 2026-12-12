@@ -11,8 +11,8 @@
       output = "%(title)s.%(ext)s";
     };
     extraConfig = ''
-    --replace-in-metadata artist " " ""
-    --replace-in-metadata title " " ""
+      --replace-in-metadata artist " " ""
+      --replace-in-metadata title " " ""
     '';
   };
 }

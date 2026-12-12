@@ -20,18 +20,21 @@ let
   secretName = service: "tor-${service}";
 in
 {
-  age.secrets = lib.mapAttrs' (service: _: lib.nameValuePair (secretName service) {
-    file = ./../secrets/${secretName service}.age;
-    mode = "0400";
-    owner = "tor";
-    group = "tor";
-  }) onionServices;
+  age.secrets = lib.mapAttrs' (
+    service: _:
+    lib.nameValuePair (secretName service) {
+      file = ./../secrets/${secretName service}.age;
+      mode = "0400";
+      owner = "tor";
+      group = "tor";
+    }
+  ) onionServices;
 
   services.tor = {
     enable = true;
     client.enable = true;
     torsocks.enable = true;
-    
+
     relay.onionServices = lib.mapAttrs (service: settings: {
       version = 3;
       secretKey = config.age.secrets.${secretName service}.path;
