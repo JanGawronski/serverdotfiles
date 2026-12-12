@@ -1,5 +1,6 @@
 {
   age = {
+    identityPaths = [ "/etc/age/key.txt" ];
     secrets = {
       serverdotfiles-github-credentials = {
         file = ./../secrets/serverdotfiles-github-credentials.age;
