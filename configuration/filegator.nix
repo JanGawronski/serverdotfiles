@@ -29,7 +29,7 @@ in
   systemd.tmpfiles.rules = [
     "d /var/lib/filegator 0750 filegator nginx -"
     "d ${appRoot} 0750 filegator nginx -"
-    "d ${dataRoot} 0770 filegator nginx -"
+    "d ${dataRoot} 0777 filegator nginx -"
     "d ${appRoot}/private 0770 filegator nginx -"
     "d ${appRoot}/private/logs 0770 filegator nginx -"
     "d ${appRoot}/private/sessions 0770 filegator nginx -"
