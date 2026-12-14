@@ -152,4 +152,15 @@ in
   users.users.nextcloud.extraGroups = [ "onlyoffice" ];
 
   security.acme.acceptTerms = true;
+  systemd.services.onlyoffice-docservice.serviceConfig.ExecStartPre =
+    lib.mkAfter [
+      (pkgs.writeShellScript "onlyoffice-fontdir-fixup" ''
+        ${pkgs.jq}/bin/jq '
+          .FileConverter.converter.fontDir =
+            "${config.services.onlyoffice.package.x2t-with-fonts-and-themes}/converter"
+        ' /run/onlyoffice/config/production-linux.json \
+          | ${pkgs.moreutils}/bin/sponge /run/onlyoffice/config/production-linux.json
+      '')
+    ];
+
 }
