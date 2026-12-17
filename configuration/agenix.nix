@@ -43,6 +43,10 @@
         owner = "familytree";
         group = "familytree";
       };
+      mcp-password = {
+        file = ./../secrets/mcp-password.age;
+        mode = "0400";
+      };
     };
   };
 }

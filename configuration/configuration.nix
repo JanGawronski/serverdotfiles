@@ -18,6 +18,7 @@
     ./keymap.nix
     ./matrix.nix
     ./musicbot.nix
+    ./mcp.nix
     ./networking.nix
     ./nextcloud.nix
     ./ollama.nix
