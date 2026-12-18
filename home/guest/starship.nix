@@ -5,21 +5,14 @@
     enableTransience = true;
     settings = {
       add_newline = false;
-      format = "$directory$sudo$git_branch$cmd_duration$status";
+      format = "$directory$sudo$git_branch$line_break$character";
       directory = {
-        format = "[$path ]($style)";
+        format = "[$path ]($style)([$read_only ]($read_only_style))";
         style = "fg:#FFFFFF";
-        truncation_length = 3;
+        truncation_length = 10;
         truncation_symbol = "…/";
-        substitutions = {
-          "~/Documents/programming/rust" = " ";
-          "~/Documents/programming/python" = " ";
-          "~/Documents/programming/c" = " ";
-          "~/Documents/programming/erlang" = "  ";
-          "~/Documents/programming/haskell" = " ";
-          "~/Downloads" = "󰇚 ";
-          "~/Documents/programming" = " ";
-        };
+        read_only = "read only";
+        read_only_style = "red";
       };
       git_branch = {
         symbol = " ";
@@ -27,7 +20,8 @@
       };
       cmd_duration = {
         min_time = 100;
-        format = "$duration ";
+        show_milliseconds = true;
+        format = "[Took $duration ]($style)";
       };
       sudo = {
         format = "[sudo cached ]($style)";

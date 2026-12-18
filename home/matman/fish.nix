@@ -1,4 +1,4 @@
-{
+{ lib, ... }: {
   programs.fish = {
     enable = true;
     shellAliases = {
@@ -12,6 +12,6 @@
       wakeMATPC = "wakeonlan D8:BB:C1:02:2D:5C";
       copilot = "nix shell nixpkgs#nodejs -c npx --yes @github/copilot";
     };
-    interactiveShellInit = "set -g fish_greeting";
+    interactiveShellInit = lib.mkAfter (builtins.readFile ./interactive-shell-init.fish);
   };
 }
