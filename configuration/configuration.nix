@@ -12,7 +12,6 @@
     ./graphics.nix
     ./hardware-configuration.nix
     ./hostname.nix
-    ./guestuserssh.nix
     ./kernel.nix
     ./keymap.nix
     ./matrix.nix
