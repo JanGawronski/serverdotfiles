@@ -47,6 +47,10 @@
         file = ./../secrets/mcp-password.age;
         mode = "0400";
       };
+      gramps-mcp-password = {
+        file = ./../secrets/gramps-mcp-password.age;
+        mode = "0400";
+      };
     };
   };
 }
