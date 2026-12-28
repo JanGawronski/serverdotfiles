@@ -23,6 +23,7 @@
     ./filegator.nix
     ./home-assistant.nix
     ./immich.nix
+    ./crafty.nix
     ./family-tree-website.nix
     ./pamsshd.nix
     ./root.nix
