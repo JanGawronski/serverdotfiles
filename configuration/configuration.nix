@@ -9,7 +9,6 @@
     ./firewall.nix
     ./fish.nix
     ./fonts.nix
-    ./graphics.nix
     ./hardware-configuration.nix
     ./hostname.nix
     ./kernel.nix
@@ -19,7 +18,6 @@
     ./mcp.nix
     ./networking.nix
     ./nextcloud.nix
-    ./ollama.nix
     ./filegator.nix
     ./home-assistant.nix
     ./immich.nix

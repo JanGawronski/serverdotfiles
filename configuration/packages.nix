@@ -56,7 +56,6 @@
     man-pages
     man-pages-posix
     wakeonlan
-    ollama-vulkan
     nvtop
     immich-cli
     aria2
