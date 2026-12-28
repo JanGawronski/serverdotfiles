@@ -60,13 +60,13 @@
           sequence = [
             {
               action = "select.select_option";
-              target.entity_id = "select.kamera_ptz_kierunek";
+              target.entity_id = "select.lsc_smart_solar_outdoor_ptz_camera_kamera_ptz_kierunek_2";
               data.option = "{{ kierunek }}";
             }
             { delay.milliseconds = 500; }
             {
               action = "button.press";
-              target.entity_id = "button.kamera_ptz_stop";
+              target.entity_id = "button.lsc_smart_solar_outdoor_ptz_camera_ptz_stop";
             }
           ];
         };
