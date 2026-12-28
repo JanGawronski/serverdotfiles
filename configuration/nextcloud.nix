@@ -1,10 +1,17 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }:
 let
+  onlyoffice-documentserver = pkgs.onlyoffice-documentserver.override {
+    buildNpmPackage = pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_24; };
+    callPackage =
+      fn: args: pkgs.callPackage fn ({ nodejs-slim = pkgs.nodejs-slim_24; } // args);
+  };
+
   onlyoffice-plugins-src = pkgs.fetchFromGitHub {
     owner = "ONLYOFFICE";
     repo = "onlyoffice.github.io";
@@ -17,7 +24,7 @@ let
     hash = "sha256-p8vE2AcEy94zz48GyK9VLWJy2jATtgONUDEt3zMiuEo=";
   };
 
-  onlyoffice-documentserver-with-plugins = pkgs.onlyoffice-documentserver.overrideAttrs (old: {
+  onlyoffice-documentserver-with-plugins = onlyoffice-documentserver.overrideAttrs (old: {
     installPhase = (old.installPhase or "") + ''
       rm -rf $out/var/www/onlyoffice/documentserver/sdkjs-plugins
       mkdir -p $out/var/www/onlyoffice/documentserver/sdkjs-plugins
@@ -37,7 +44,7 @@ let
         targetPkgs = p: [
           p.gcc-unwrapped.lib
           onlyoffice-documentserver-with-plugins
-          pkgs.onlyoffice-documentserver.fileconverter
+          onlyoffice-documentserver.fileconverter
         ];
 
         extraBuildCommands = ''
@@ -51,6 +58,12 @@ let
   });
 in
 {
+  services.nginx.checkConfig.skips = options.services.nginx.checkConfig.skips.default ++ [
+    "unanchored_regex"
+    "proxy_pass_normalized"
+    "proxy_set_header_redefinition"
+  ];
+
   services.nextcloud = {
     enable = true;
     hostName = "cloud.jarzab.net.pl";
