@@ -50,11 +50,11 @@ let
 
   grampsMcpSdk = pkgs.python3Packages.buildPythonPackage {
     pname = "mcp";
-    version = "1.13.1";
+    version = "1.30.0";
     format = "wheel";
     src = pkgs.fetchurl {
-      url = "https://files.pythonhosted.org/packages/19/3f/d085c7f49ade6d273b185d61ec9405e672b6433f710ea64a90135a8dd445/mcp-1.13.1-py3-none-any.whl";
-      hash = "sha256-wxTnyL1HeiO6PvRy7loyiAMWxC0D4G3Poxocx6c7Zd8=";
+      url = "https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl";
+      hash = "sha256-Zm7bUAlQPhBHydYDRqdW+UsmHwXMJiXyPUHHKP/EhNA=";
     };
     dependencies = with pkgs.python3Packages; [
       anyio
@@ -62,10 +62,14 @@ let
       (builtins.getAttr "httpx-sse" pkgs.python3Packages)
       jsonschema
       pydantic
+      pyjwt
+      cryptography
       (builtins.getAttr "pydantic-settings" pkgs.python3Packages)
       (builtins.getAttr "python-multipart" pkgs.python3Packages)
       (builtins.getAttr "sse-starlette" pkgs.python3Packages)
       starlette
+      (builtins.getAttr "typing-extensions" pkgs.python3Packages)
+      (builtins.getAttr "typing-inspection" pkgs.python3Packages)
       uvicorn
     ];
     pythonImportsCheck = [ "mcp.server.fastmcp" ];
