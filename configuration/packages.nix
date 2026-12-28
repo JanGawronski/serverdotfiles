@@ -60,5 +60,6 @@
     nvtop
     immich-cli
     aria2
+    claude-code
   ];
 }
