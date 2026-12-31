@@ -5,6 +5,7 @@
     ./btrbk.nix
     ./dconf.nix
     ./dynamiclinking.nix
+    ./emergency-mode.nix
     ./experimental.nix
     ./firewall.nix
     ./fish.nix
