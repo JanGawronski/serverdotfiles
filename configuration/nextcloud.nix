@@ -8,8 +8,7 @@
 let
   onlyoffice-documentserver = pkgs.onlyoffice-documentserver.override {
     buildNpmPackage = pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_24; };
-    callPackage =
-      fn: args: pkgs.callPackage fn ({ nodejs-slim = pkgs.nodejs-slim_24; } // args);
+    callPackage = fn: args: pkgs.callPackage fn ({ nodejs-slim = pkgs.nodejs-slim_24; } // args);
   };
 
   onlyoffice-plugins-src = pkgs.fetchFromGitHub {

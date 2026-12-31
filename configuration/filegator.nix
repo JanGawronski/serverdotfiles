@@ -38,11 +38,10 @@ in
 
   systemd.services.filegator-init = {
     description = "Initialize FileGator application files";
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
     wantedBy = [ "multi-user.target" ];
-    before = [
-      "phpfpm-filegator.service"
-      "nginx.service"
-    ];
+    before = [ "phpfpm-filegator.service" ];
     after = [ "systemd-tmpfiles-setup.service" ];
     serviceConfig = {
       Type = "oneshot";
@@ -195,6 +194,11 @@ in
               chmod 0640 ${appRoot}/private/users.json
             fi
     '';
+  };
+
+  systemd.services.phpfpm-filegator = {
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
   };
 
   services.phpfpm.pools.filegator = {

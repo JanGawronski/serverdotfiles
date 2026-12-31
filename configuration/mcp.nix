@@ -297,6 +297,8 @@ in
 
   systemd.services.mcp = {
     description = "MCP Auth Proxy wrapping Desktop Commander shell server";
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
     wantedBy = [ "multi-user.target" ];
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];

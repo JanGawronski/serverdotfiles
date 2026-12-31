@@ -22,6 +22,7 @@
     ./home-assistant.nix
     ./immich.nix
     ./crafty.nix
+    ./data-disk.nix
     ./family-tree-website.nix
     ./pamsshd.nix
     ./root.nix

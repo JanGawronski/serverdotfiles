@@ -74,7 +74,11 @@
     };
   };
 
-  systemd.services.home-assistant.path = [ pkgs.ffmpeg ];
+  systemd.services.home-assistant = {
+    path = [ pkgs.ffmpeg ];
+    # Waits for the data disk, but starts without it.
+    unitConfig.WantsMountsFor = [ "/srv/data" ];
+  };
 
   systemd.tmpfiles.rules = [
     "d /srv/data/private 0751 root root -"

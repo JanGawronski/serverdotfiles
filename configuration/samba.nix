@@ -23,4 +23,9 @@
       };
     };
   };
+
+  systemd.services.samba-smbd = {
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
+  };
 }

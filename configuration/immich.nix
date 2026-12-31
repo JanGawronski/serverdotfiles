@@ -11,6 +11,11 @@
     };
   };
 
+  systemd.services.immich-server = {
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
+  };
+
   systemd.tmpfiles.rules = [
     "d /srv/data/private 0751 root root -"
     "d /srv/data/private/immich 0700 immich immich -"

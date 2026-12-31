@@ -5,6 +5,8 @@ in
 {
   systemd.services.youtube-fetch = {
     description = "Fetch new YouTube videos";
+    unitConfig.RequiresMountsFor = [ "/srv/data" ];
+    bindsTo = [ "srv-data.mount" ];
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     path = [ pkgs.ffmpeg-full ];
