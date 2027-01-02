@@ -123,13 +123,48 @@
         "type": "indirect"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1775036866,
+        "narHash": "sha256-ZojAnPuCdy657PbTq5V0Y+AHKhZAIwSIT2cb8UgAz/U=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6201e203d09599479a3b3450ed24fa81537ebc4e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "quartus": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1798901353,
+        "narHash": "sha256-4xeH85/JBwmnkic851heZHwGc9TUtLjsY2G7qsCk7fE=",
+        "owner": "jangawronski",
+        "repo": "quartus-prime-pro-flake",
+        "rev": "5202560f3b853516480a310a92e05edae193da84",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jangawronski",
+        "repo": "quartus-prime-pro-flake",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "family-tree": "family-tree",
         "home-manager": "home-manager",
         "musicbot": "musicbot",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_3",
+        "quartus": "quartus"
       }
     }
   },

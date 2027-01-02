@@ -15,6 +15,8 @@
     };
 
     family-tree.url = "github:MATMANOFFICIAL/Drzewo-Rodziny";
+
+    quartus.url = "github:jangawronski/quartus-prime-pro-flake";
   };
 
   outputs =
@@ -24,6 +26,7 @@
       agenix,
       musicbot,
       family-tree,
+      quartus,
       ...
     }:
     {
@@ -40,6 +43,7 @@
           agenix.nixosModules.default
           musicbot.nixosModule
           family-tree.nixosModules.default
+          quartus.nixosModules.default
           { environment.systemPackages = [ agenix.packages.x86_64-linux.default ]; }
           home-manager.nixosModules.home-manager
           {

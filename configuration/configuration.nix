@@ -26,6 +26,7 @@
     ./data-disk.nix
     ./family-tree-website.nix
     ./pamsshd.nix
+    ./quartus.nix
     ./root.nix
     ./rtkit.nix
     ./samba.nix

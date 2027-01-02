@@ -51,6 +51,12 @@
         file = ./../secrets/gramps-mcp-password.age;
         mode = "0400";
       };
+      quartus-license = {
+        file = ./../secrets/quartus-license.age;
+        mode = "0440";
+        owner = "user";
+        group = "users";
+      };
     };
   };
 }
